@@ -88,25 +88,6 @@ function dm_service_scope($key) {
   return isset($scopes[$key]) ? $scopes[$key] : null;
 }
 
-// Scope comparison across the three residential tiers (sheet p.13). Airbnb and commercial vary by client.
-function dm_scope_comparison() {
-  return array(
-    'tiers' => array('recurring' => 'Recurring', 'deep' => 'Deep', 'move' => 'Move-in / out'),
-    'rows'  => array(
-      array('Dusting and surfaces', 'recurring'),
-      array('Floors', 'recurring'),
-      array('Toilet disinfected', 'recurring'),
-      array('Baseboards and doors', 'deep'),
-      array('Light fixtures and switches', 'deep'),
-      array('Ceiling fans and cobwebs', 'deep'),
-      array('Stove and microwave in depth', 'deep'),
-      array('Oven and refrigerator', 'move'),
-      array('Cabinet interiors', 'move'),
-      array('Interior windows', 'move'),
-    ),
-  );
-}
-
 // Counts every task in a service's rooms (e.g. "12 tasks" labels).
 function dm_scope_room_count($room) {
   if (!empty($room['parts'])) {

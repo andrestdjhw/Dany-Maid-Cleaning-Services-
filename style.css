@@ -1,9 +1,15 @@
 /*
-  Theme Name: Brad&rsquo;s Boilerplate Theme Tailwind
-  Author: Brad
-  Author URI: https://github.com/LearnWebCode
+  Theme Name: Dany Maid Cleaning Services
+  Theme URI: https://danymaid.com
+  Description: Custom theme for Dany Maid Cleaning Services, a house cleaning company based in Citrus Heights serving the Sacramento area. Built with Tailwind CSS and React (compiled to build/).
+  Version: 1.0.0
+  Requires at least: 6.4
+  Requires PHP: 8.0
+  Author: Dany Maid Cleaning Services
+  Author URI: https://danymaid.com
+  Text Domain: dany-maid
+  License: Proprietary. All rights reserved.
 */
 
-/* This file only exists for the sake of WordPress recognizing our theme / theme name etc... */
-
-/* We do not include CSS here and also WordPress will not load this file on the front-end */
+/* This file only exists so WordPress recognizes the theme (name, version, etc.).
+   Styles live in src/index.css and are compiled to build/index.css; WordPress does not load this file on the front end. */

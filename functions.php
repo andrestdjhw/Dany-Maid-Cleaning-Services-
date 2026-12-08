@@ -12,6 +12,7 @@ require_once get_theme_file_path('/inc/legal.php');
 require_once get_theme_file_path('/inc/pages.php');
 require_once get_theme_file_path('/inc/scope.php');
 require_once get_theme_file_path('/inc/backup.php');
+require_once get_theme_file_path('/inc/login.php');
 
 function dm_load_assets() {
   $asset = include get_theme_file_path('/build/index.asset.php');

@@ -9,13 +9,18 @@
 const DM_BACKUP_EXCLUDED_DIRS = array('node_modules', '.git', 'dist');
 
 function dm_updraft_exclude_dev_dirs($exclude, $fullpath) {
-  $theme = wp_normalize_path(get_stylesheet_directory());
-  $path  = wp_normalize_path($fullpath);
-  if (strpos($path, $theme . '/') !== 0) {
-    return $exclude;
+  $path = wp_normalize_path($fullpath);
+  // Compare against both the WordPress path and the resolved path, in case the host serves the theme through a symlink.
+  $themes = array_unique(array_filter(array(
+    wp_normalize_path(get_stylesheet_directory()),
+    ($real = realpath(get_stylesheet_directory())) ? wp_normalize_path($real) : '',
+  )));
+  foreach ($themes as $theme) {
+    if (strpos($path, $theme . '/') === 0 && in_array(substr($path, strlen($theme) + 1), DM_BACKUP_EXCLUDED_DIRS, true)) {
+      return true;
+    }
   }
-  $relative = substr($path, strlen($theme) + 1);
-  return in_array($relative, DM_BACKUP_EXCLUDED_DIRS, true) ? true : $exclude;
+  return $exclude;
 }
 
 add_filter('updraftplus_exclude_directory', 'dm_updraft_exclude_dev_dirs', 10, 2);

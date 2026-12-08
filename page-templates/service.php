@@ -115,10 +115,6 @@ get_header(); ?>
     </div>
   </section>
 
-  <?php if (in_array($key, array('recurring', 'deep', 'move'), true)) {
-    get_template_part('template-parts/components/scope-compare', null, array('current' => $key, 'bg' => 'tint'));
-  } ?>
-
   <?php get_template_part('template-parts/components/pricing-factors', null, array('bg' => 'white', 'service' => $key)); ?>
 
   <?php get_template_part('template-parts/home/steps'); ?>
